@@ -7,8 +7,10 @@ system across the site rather than selecting a new theme for each page.
 
 ## Genre and macrostructure family
 
-- World home: Photographic entry followed by a public index, a five-minute primer,
-  regional exploration and selected incident records. The guest terminal is optional.
+- World entry: the public terminal opens at `/lore/`. Its guest name is optional and
+  kept for the browser tab. A short visual boot cue leaves the entry control available.
+- World overview: the coast photograph opens `overview.html`, followed by the public
+  index, five-minute primer, regional exploration and selected incident records.
 - Game overview: photographic entry, actual gameplay, the Korea branch with an
   optional observation sequence, and links into the existing documents.
 - Guides: Long Document; a readable sequence followed by reference material.
