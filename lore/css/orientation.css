@@ -24,12 +24,39 @@ html:has(.orientation), .orientation { overflow-x: clip; }
 .orientation-reader { display: inline-block; margin-top: var(--space-sm); padding: var(--space-2xs) var(--space-xs); border-left: 1px solid var(--color-accent); background: var(--color-action); color: var(--color-accent); font-size: 13px; }
 .orientation-copy > p:not(.orientation-code, .orientation-reader), .orientation-exit p { max-width: 53ch; margin-top: var(--space-sm); color: var(--color-copy); font-size: 15px; }
 .orientation-copy h2 { font-size: clamp(26px, 4.5vw, 44px); }
-.orientation-example { margin-top: var(--space-md); padding: var(--space-sm); border-left: 1px solid var(--color-rule-strong); background: var(--color-paper-2); }
-.orientation-example h3 { color: var(--color-accent); font-size: 15px; }
-.orientation-example p { margin-top: var(--space-xs); color: var(--color-copy); font-size: 14px; }
-.orientation-capture { align-self: center; justify-self: center; width: min(100%, 300px); margin: 0; }
-.orientation-capture img { width: 100%; height: auto; border: 1px solid var(--color-rule-strong); }
-.orientation-capture figcaption { margin-top: var(--space-xs); color: var(--color-muted); font-size: 12px; }
+
+.orientation-training { min-width: 0; }
+.training-gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; border: 1px solid var(--color-rule); background: var(--color-rule); }
+.training-gauges > div { min-width: 0; padding: var(--space-xs); background: var(--color-paper-2); }
+.training-gauges dt { color: var(--color-soft); font-size: 12px; }
+.training-gauges dd { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--space-2xs); margin: 0; }
+.training-gauges b { font: clamp(19px, 3vw, 28px)/1.15 var(--font-mono); }
+.training-gauges dd span { color: var(--color-soft); font: 13px/1 var(--font-mono); }
+.training-gauges [data-change="up"] dd span { color: var(--color-accent); }
+.training-gauges [data-change="down"] dd span { color: oklch(.8 .1 45); }
+.training-gauges meter { display: block; grid-column: 1 / -1; width: 100%; height: 7px; appearance: none; background: var(--color-rule); }
+.training-gauges meter::-webkit-meter-bar { height: 7px; border: 0; border-radius: 0; background: var(--color-rule); }
+.training-gauges meter::-webkit-meter-optimum-value { background: var(--color-accent); transition: width .24s var(--ease-out); }
+.training-gauges meter::-moz-meter-bar { background: var(--color-accent); }
+.training-stage { margin-block: var(--space-sm) var(--space-xs); padding: 5px; overflow: clip; border: 1px solid var(--color-rule); }
+.training-card { position: relative; border: 1px solid var(--color-rule-strong); background: var(--color-paper-2); touch-action: pan-y pinch-zoom; user-select: none; cursor: grab; transform: translateX(var(--drag-x, 0px)) rotate(var(--drag-angle, 0deg)); transition: transform .2s var(--ease-out), border-color .2s; }
+.training-card:focus-visible { outline-offset: 2px; }
+.training-card[data-dragging] { cursor: grabbing; transition: none; }
+.training-card img { width: 100%; height: clamp(122px, 26vw, 180px); object-fit: cover; pointer-events: none; }
+.training-card__report { padding: var(--space-sm); }
+.training-card__report .orientation-era { font-size: 12px; }
+.training-card h3 { margin-block: var(--space-2xs); }
+.training-card__report > p:last-child { margin: var(--space-xs) 0 0; color: var(--color-copy); font-size: 14px; }
+.training-controls > p, .training-result p { margin: 0; color: var(--color-copy); font-size: 14px; }
+.training-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-xs); }
+.training-choices .button { gap: var(--space-2xs); min-height: 48px; padding: var(--space-xs); font-size: 13px; }
+.orientation-training[data-direction="left"] [data-choice="left"],
+.orientation-training[data-direction="right"] [data-choice="right"] { background: var(--color-accent); color: var(--color-accent-ink); }
+.orientation-training[data-complete] .training-stage { display: none; }
+.training-result { margin-top: var(--space-sm); padding: var(--space-sm); border-left: 1px solid var(--color-accent); background: var(--color-paper-2); }
+.training-result h3 { margin-bottom: var(--space-xs); color: var(--color-accent); }
+.training-result h3:focus { outline: none; }
+.training-result button { padding: 0; background: transparent; }
 
 .orientation-exit { display: grid; align-items: start; gap: var(--space-md); padding-block: var(--space-lg); border-block: 1px solid var(--color-rule); }
 .orientation-exit h2 { font-size: clamp(26px, 4vw, 42px); }
@@ -40,8 +67,7 @@ html:has(.orientation), .orientation { overflow-x: clip; }
 @media (min-width: 720px) {
   .orientation-briefing__records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .orientation-briefing__records > section { padding: var(--space-md); }
-  .orientation-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: clamp(32px, 7vw, 100px); }
-  .orientation-copy { align-self: center; }
-  .orientation-capture { justify-self: end; width: min(100%, 330px); }
+  .orientation-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(32px, 6vw, 86px); }
+  .orientation-copy { padding-top: var(--space-sm); }
   .orientation-exit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
