@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>공개 기록 단말 | TIU WORLD ARCHIVE</title>
-  <meta name="description" content="2033년, TIU 공개 기록 단말에서 방벽 안의 일상과 재난 이후 남은 기록을 열람하세요.">
+  <title>ORACLE 공개 기록 단말 | TIU WORLD ARCHIVE</title>
+  <meta name="description" content="2033년, ORACLE 공개 기록 단말에서 방벽 안의 일상과 재난 이후 남은 기록을 열람하세요.">
   <meta name="theme-color" content="#080f0d">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="./assets/images/oracle-terminal-mark.webp" type="image/webp">
   <link rel="canonical" href="https://art-lyang.github.io/TIU/lore/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="공개 기록 단말 | TIU WORLD ARCHIVE">
+  <meta property="og:title" content="ORACLE 공개 기록 단말 | TIU WORLD ARCHIVE">
   <meta property="og:description" content="2033년 공개 기록. 방벽이 생긴 뒤에도 일상은 이어졌습니다.">
   <meta property="og:url" content="https://art-lyang.github.io/TIU/lore/">
   <meta property="og:image" content="https://art-lyang.github.io/TIU/lore/assets/images/coast.webp">
@@ -21,42 +21,49 @@
     }
   </script>
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./css/terminal-entry.css?v=1">
+  <link rel="stylesheet" href="./css/terminal-entry.css?v=2">
   <script src="./js/public-terminal.js?v=2" defer></script>
 </head>
 <body class="terminal-entry">
   <main class="terminal-frame" aria-labelledby="terminal-title">
-    <header class="terminal-bar">
-      <span class="terminal-brand">TIU <span>WORLD ARCHIVE</span></span>
-      <span class="terminal-code">PA-TERMINAL</span>
-    </header>
-    <div class="terminal-body">
-      <figure class="terminal-plate">
-        <img src="./assets/images/coast.webp" width="1600" height="900" alt="탐조등이 해안 방벽과 바다를 비추는 모습" fetchpriority="high">
-        <figcaption>한국 · 해안 방벽</figcaption>
-      </figure>
-      <div class="terminal-console">
-        <p class="terminal-context">2033년 / 공개 열람</p>
-        <h1 id="terminal-title">공개 기록 단말</h1>
-        <ol class="terminal-log" aria-label="단말 준비 상태">
-          <li><span>공개 기록 색인</span><b>연결</b></li>
-          <li><span>열람 권한</span><b>게스트</b></li>
-        </ol>
-        <p class="terminal-message">통행 허가증, 면회 예약, 사라진 주소.<br>방벽 안의 일상이 기록에 남아 있습니다.</p>
-        <form class="terminal-form" action="./overview.html" method="get">
-          <div class="terminal-name" hidden>
-            <label for="public-terminal-name">열람자 이름 <small>(선택)</small></label>
-            <input id="public-terminal-name" type="text" maxlength="16" autocomplete="off" placeholder="게스트" aria-describedby="terminal-name-help">
-            <p id="terminal-name-help">이름은 이 탭에서만 표시됩니다.</p>
-          </div>
-          <button type="submit">공개 기록 열람 <span aria-hidden="true">→</span></button>
-        </form>
+    <picture class="terminal-case" aria-hidden="true">
+      <source media="(max-width: 759px)" srcset="./assets/images/oracle-console-tall.webp">
+      <img src="./assets/images/oracle-console-wide.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    </picture>
+    <div class="terminal-screen">
+      <header class="terminal-bar">
+        <div class="terminal-brand">
+          <img src="./assets/images/oracle-terminal-mark.webp" alt="" width="36" height="36">
+          <span>ORACLE<small>한국지부 기록 보관소</small></span>
+        </div>
+        <p class="terminal-code"><span>2033</span> / 공개 열람</p>
+      </header>
+      <div class="terminal-body">
+        <section class="terminal-console" aria-labelledby="terminal-title">
+          <h1 id="terminal-title">공개 기록 단말</h1>
+          <ul class="terminal-log" aria-label="단말 준비 상태">
+            <li>기록 색인 연결 완료</li>
+            <li>게스트 열람 가능</li>
+          </ul>
+          <form class="terminal-form" action="./overview.html" method="get">
+            <div class="terminal-name" hidden>
+              <label for="public-terminal-name">열람자 이름 <small>(선택)</small></label>
+              <input id="public-terminal-name" type="text" maxlength="16" autocomplete="off" placeholder="게스트" aria-describedby="terminal-name-help">
+              <p id="terminal-name-help">이름은 이 탭에서만 표시됩니다.</p>
+            </div>
+            <button type="submit">공개 기록 열람 <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+        <figure class="terminal-plate">
+          <img src="./assets/images/coast.webp" width="1600" height="900" alt="탐조등이 비추는 해안 방벽">
+          <figcaption>한국 · 해안 방벽</figcaption>
+        </figure>
       </div>
+      <footer class="terminal-footer">
+        <p>통행 허가증, 면회 예약, 사라진 주소.</p>
+        <a href="../index.html">게임 안내 <span aria-hidden="true">↗</span></a>
+      </footer>
     </div>
-    <footer class="terminal-footer">
-      <span>TIU 세계관</span>
-      <a href="../index.html">게임 안내 <span aria-hidden="true">↗</span></a>
-    </footer>
   </main>
 </body>
 </html>

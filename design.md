@@ -7,8 +7,9 @@ system across the site rather than selecting a new theme for each page.
 
 ## Genre and macrostructure family
 
-- World entry: the public terminal opens at `/lore/`. Its guest name is optional and
-  kept for the browser tab. A short visual boot cue leaves the entry control available.
+- World entry: the ORACLE public-records terminal opens at `/lore/` in a generated
+  physical console. The guest name stays optional and local to the tab. A short
+  visual boot cue leaves the entry control available.
 - World overview: the coast photograph opens `overview.html`, followed by the public
   index, five-minute primer, regional exploration and selected incident records.
 - Game overview: photographic entry, actual gameplay, the Korea branch with an
