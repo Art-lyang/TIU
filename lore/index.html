@@ -18,15 +18,15 @@
     // Keep links to sections shared before the gateway was introduced.
     if (['#main', '#hero-title', '#overview', '#primer-title', '#public-index', '#public-index-title', '#world-explorer', '#fragment-title', '#game-title'].includes(location.hash)) {
       location.replace('./overview.html' + location.search + location.hash);
-    } else if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    } else if (location.hash !== '#shift-index' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       document.documentElement.setAttribute('data-terminal-boot', '');
       setTimeout(() => document.documentElement.removeAttribute('data-terminal-boot'), 5000);
     }
   </script>
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./css/terminal-entry.css?v=7">
+  <link rel="stylesheet" href="./css/terminal-entry.css?v=8">
   <script src="./js/public-terminal.js?v=5" defer></script>
-  <script src="./js/terminal-personnel.js" defer></script>
+  <script src="./js/terminal-personnel.js?v=2" defer></script>
 </head>
 <body class="terminal-entry">
   <main class="terminal-frame" aria-label="ORACLE 공개 기록 단말">
@@ -61,7 +61,7 @@
             <section class="terminal-personnel" aria-labelledby="terminal-personnel-title" hidden>
               <h2 id="terminal-personnel-title">인사 기록 대조</h2>
               <form class="terminal-personnel-form" autocomplete="off">
-                <label for="terminal-personnel-code">개별 열람 암호</label>
+                <label for="terminal-personnel-code">개별 암호 또는 LOG 번호</label>
                 <div class="terminal-personnel-row">
                   <input id="terminal-personnel-code" type="password" maxlength="24" spellcheck="false" autocomplete="off" aria-describedby="terminal-personnel-help" required>
                   <button type="submit">확인</button>
@@ -69,10 +69,7 @@
                 <p id="terminal-personnel-help"></p>
                 <p class="terminal-personnel-error" id="terminal-personnel-error" role="alert" hidden>인사 기록과 암호가 일치하지 않습니다.</p>
               </form>
-              <details class="terminal-personnel-hint">
-                <summary>암호 단서</summary>
-                <p></p>
-              </details>
+              <a class="terminal-archive-link" href="#shift-index">교대 자료 색인 <span aria-hidden="true">↗</span></a>
             </section>
           </section>
           <section class="terminal-guide" aria-labelledby="terminal-guide-title">
@@ -84,6 +81,23 @@
             </ol>
           </section>
         </div>
+        <section id="shift-index" class="terminal-archive" aria-labelledby="terminal-archive-title" hidden>
+          <header class="terminal-archive__heading">
+            <h2 id="terminal-archive-title" tabindex="-1">한국지부 교대 자료</h2>
+            <p>2032년 당직실에 남은 인계 자료입니다. 문서 여백에 남긴 표기와 서명을 확인하세요.</p>
+          </header>
+          <div class="terminal-archive__body">
+            <ul class="terminal-archive__index" aria-label="교대 문서"></ul>
+            <article class="terminal-archive__file" id="terminal-file" aria-labelledby="terminal-file-title" hidden>
+              <h3 id="terminal-file-title" tabindex="-1"></h3>
+              <p class="terminal-file-copy"></p>
+              <p class="terminal-file-sender"></p>
+              <p class="terminal-file-log"></p>
+              <button type="button">이 작성자의 기록 대조 <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+          <button class="terminal-archive__close" type="button"><span aria-hidden="true">←</span> 단말 첫 화면</button>
+        </section>
         <article class="terminal-dossier" aria-labelledby="terminal-dossier-name" hidden>
           <header>
             <p class="terminal-dossier__code"></p>
@@ -98,7 +112,7 @@
           <button class="terminal-dossier__close" type="button"><span aria-hidden="true">←</span> 기록 닫기</button>
         </article>
         <footer class="terminal-footer">
-          <p>통행 허가증, 면회 예약, 사라진 주소.</p>
+          <a class="terminal-archive-link" href="#shift-index">교대 자료 열람 <span aria-hidden="true">↗</span></a>
           <a href="../index.html">게임 안내 <span aria-hidden="true">↗</span></a>
         </footer>
       </div>
