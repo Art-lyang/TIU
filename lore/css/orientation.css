@@ -7,14 +7,23 @@ html:has(.orientation), .orientation { overflow-x: clip; }
 .orientation-brand img { width: 36px; height: auto; }
 .orientation .text-link { gap: var(--space-xs); white-space: nowrap; }
 
-.orientation-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: clamp(36px, 7vw, 94px); }
+.orientation-briefing { padding-block: clamp(36px, 7vw, 82px) var(--space-lg); }
+.orientation-briefing .orientation-lead { max-width: 54ch; margin-top: var(--space-sm); color: var(--color-copy); font-weight: 700; }
+.orientation-briefing__records { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); margin-top: clamp(24px, 4vw, 48px); }
+.orientation-briefing__records > section { min-width: 0; padding: var(--space-sm); border-top: 1px solid var(--color-rule-strong); background: var(--color-paper-2); }
+.orientation-briefing__records h2 { margin-top: var(--space-2xs); font-size: clamp(23px, 3.4vw, 34px); }
+.orientation-briefing__records p:not(.orientation-era) { max-width: 58ch; margin-top: var(--space-xs); color: var(--color-soft); font-size: 15px; }
+.orientation-era { color: var(--color-accent); font-size: 13px; }
+.orientation-status { display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); justify-content: space-between; margin: var(--space-xs) 0 0; padding-block: var(--space-2xs); border-block: 1px solid var(--color-rule); }
+.orientation-status dt { color: var(--color-muted); font: 14px/1.75 var(--font-mono); }
+.orientation-status dd { margin: 0; color: var(--color-ink); font-size: 14px; font-weight: 700; }
+.orientation-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: clamp(24px, 5vw, 64px); }
 .orientation-copy { min-width: 0; }
 .orientation-code { margin-bottom: var(--space-sm); color: var(--color-accent); font-size: 13px; }
 .orientation h1 { font-size: clamp(37px, 6.9vw, 92px); line-height: 1.04; }
 .orientation-reader { display: inline-block; margin-top: var(--space-sm); padding: var(--space-2xs) var(--space-xs); border-left: 1px solid var(--color-accent); background: var(--color-action); color: var(--color-accent); font-size: 13px; }
 .orientation-copy > p:not(.orientation-code, .orientation-reader), .orientation-exit p { max-width: 53ch; margin-top: var(--space-sm); color: var(--color-copy); font-size: 15px; }
-.orientation-copy > .orientation-lead { font-weight: 700; }
-.orientation-copy h2 { margin-top: var(--space-lg); font-size: clamp(23px, 3.4vw, 34px); }
+.orientation-copy h2 { font-size: clamp(26px, 4.5vw, 44px); }
 .orientation-steps { display: grid; gap: 0; margin: var(--space-sm) 0 0; padding-left: 0; list-style: none; counter-reset: orientation-step; border-top: 1px solid var(--color-rule); }
 .orientation-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
 .orientation-steps li::before { counter-increment: orientation-step; content: counter(orientation-step, decimal-leading-zero); color: var(--color-accent); font: 14px/1.8 var(--font-mono); }
@@ -31,7 +40,10 @@ html:has(.orientation), .orientation { overflow-x: clip; }
 .orientation-footer { padding-block: var(--space-xs); }
 
 @media (min-width: 720px) {
+  .orientation-briefing__records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orientation-briefing__records > section { padding: var(--space-md); }
   .orientation-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: clamp(32px, 7vw, 100px); }
+  .orientation-copy { align-self: center; }
   .orientation-capture { justify-self: end; width: min(100%, 330px); }
   .orientation-exit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
