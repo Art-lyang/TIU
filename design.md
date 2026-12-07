@@ -8,8 +8,10 @@ system across the site rather than selecting a new theme for each page.
 ## Genre and macrostructure family
 
 - World entry: the ORACLE public-records terminal opens at `/lore/` in a generated
-  physical console. The guest name stays optional and local to the tab. A short
-  visual boot cue leaves the entry control available.
+  physical console. The guest name stays optional and local to the tab. A brief
+  visual boot log and access approval lead into the Korea branch orientation.
+- Orientation: the linked briefing introduces the game with an actual gameplay
+  capture, explains the first card decision, and leads into play or the archive.
 - World overview: the coast photograph opens `overview.html`, followed by the public
   index, five-minute primer, regional exploration and selected incident records.
 - Game overview: photographic entry, actual gameplay, the Korea branch with an

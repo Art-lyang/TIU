@@ -67,6 +67,27 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--scan-line) 3px 4px);
 }
+.terminal-ui { display: flex; flex: 1; flex-direction: column; justify-content: space-between; min-width: 0; }
+[data-terminal-boot] .terminal-ui, [data-terminal-approved] .terminal-ui { visibility: hidden; }
+.terminal-sequence {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(16px, 5vw, 60px);
+  background: var(--display-dark);
+}
+.terminal-boot { display: none; }
+[data-terminal-boot] .terminal-boot { display: grid; }
+.terminal-sequence__inner { width: min(100%, 480px); margin-inline: auto; }
+.terminal-sequence__code { color: var(--color-accent); font: 14px/1.5 var(--font-mono); letter-spacing: .12em; }
+.terminal-boot ol { display: grid; gap: var(--space-2xs); margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.terminal-boot li { display: flex; justify-content: space-between; gap: var(--space-xs); padding-block: var(--space-2xs); border-bottom: 1px solid var(--display-line); color: var(--color-copy); font-size: 14px; }
+.terminal-boot b { color: var(--color-accent); font-size: 13px; }
+.terminal-approved .terminal-sequence__inner { padding-block: var(--space-md); border-block: 1px solid var(--color-rule-strong); }
+.terminal-approved h2 { margin: var(--space-2xs) 0 var(--space-xs); color: var(--color-accent); font-size: clamp(36px, 6vw, 64px); line-height: 1.12; letter-spacing: -.06em; }
+.terminal-approved h2:focus { outline-offset: 4px; }
+#terminal-approved-next { color: var(--color-copy); font-size: 14px; }
 .terminal-bar, .terminal-footer {
   display: flex;
   justify-content: space-between;
@@ -154,6 +175,10 @@ a { color: inherit; text-decoration: none; }
   .terminal-log > div { padding-inline: var(--space-2xs); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  [data-terminal-boot] .terminal-boot li { animation: terminal-boot-line 120ms steps(1, end) both; }
+  [data-terminal-boot] .terminal-boot li:nth-child(2) { animation-delay: 190ms; }
+  [data-terminal-boot] .terminal-boot li:nth-child(3) { animation-delay: 380ms; }
+  @keyframes terminal-boot-line { from { opacity: 0; } to { opacity: 1; } }
   .terminal-log dd { animation: terminal-ready 240ms var(--ease-out) both; }
   .terminal-log > div:nth-child(2) dd { animation-delay: 120ms; }
   .terminal-plate::before {

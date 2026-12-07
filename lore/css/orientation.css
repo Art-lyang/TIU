@@ -1,0 +1,37 @@
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+html:has(.orientation), .orientation { overflow-x: clip; }
+.orientation-header { border-bottom: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.orientation-header .shell, .orientation-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs); }
+.orientation-header .shell { min-height: 64px; }
+.orientation-brand { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; color: var(--color-accent); font: 25px/1 var(--font-mono); letter-spacing: .09em; }
+.orientation-brand img { width: 36px; height: auto; }
+.orientation .text-link { gap: var(--space-xs); white-space: nowrap; }
+
+.orientation-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: clamp(36px, 7vw, 94px); }
+.orientation-copy { min-width: 0; }
+.orientation-code { margin-bottom: var(--space-sm); color: var(--color-accent); font-size: 13px; }
+.orientation h1 { font-size: clamp(37px, 6.9vw, 92px); line-height: 1.04; }
+.orientation-reader { display: inline-block; margin-top: var(--space-sm); padding: var(--space-2xs) var(--space-xs); border-left: 1px solid var(--color-accent); background: var(--color-action); color: var(--color-accent); font-size: 13px; }
+.orientation-copy > p:not(.orientation-code, .orientation-reader), .orientation-exit p { max-width: 53ch; margin-top: var(--space-sm); color: var(--color-copy); font-size: 15px; }
+.orientation-copy > .orientation-lead { font-weight: 700; }
+.orientation-copy h2 { margin-top: var(--space-lg); font-size: clamp(23px, 3.4vw, 34px); }
+.orientation-steps { display: grid; gap: 0; margin: var(--space-sm) 0 0; padding-left: 0; list-style: none; counter-reset: orientation-step; border-top: 1px solid var(--color-rule); }
+.orientation-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
+.orientation-steps li::before { counter-increment: orientation-step; content: counter(orientation-step, decimal-leading-zero); color: var(--color-accent); font: 14px/1.8 var(--font-mono); }
+.orientation-steps strong { font-size: 15px; }
+.orientation-steps p { color: var(--color-muted); font-size: 14px; }
+.orientation-capture { align-self: center; justify-self: center; width: min(100%, 300px); margin: 0; }
+.orientation-capture img { width: 100%; height: auto; border: 1px solid var(--color-rule-strong); }
+.orientation-capture figcaption { margin-top: var(--space-xs); color: var(--color-muted); font-size: 12px; }
+
+.orientation-exit { display: grid; align-items: start; gap: var(--space-md); padding-block: var(--space-lg); border-block: 1px solid var(--color-rule); }
+.orientation-exit h2 { font-size: clamp(26px, 4vw, 42px); }
+.orientation-exit nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
+.orientation-exit .button { min-height: 46px; padding: var(--space-xs) var(--space-sm); gap: var(--space-xs); font-size: 14px; white-space: nowrap; }
+.orientation-footer { padding-block: var(--space-xs); }
+
+@media (min-width: 720px) {
+  .orientation-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: clamp(32px, 7vw, 100px); }
+  .orientation-capture { justify-self: end; width: min(100%, 330px); }
+  .orientation-exit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
