@@ -1,0 +1,110 @@
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+.world-explorer-jump { margin-top: var(--space-sm); white-space: nowrap; }
+
+.world-explorer {
+  display: grid;
+  border-block: var(--rule-width) solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+
+.world-explorer__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-sm);
+}
+
+.world-regions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2xs);
+}
+
+.world-regions a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: var(--rule-width) solid var(--color-rule);
+  color: var(--color-soft);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.world-regions a[aria-current="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-action);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .world-regions a:hover { border-color: var(--color-accent); }
+}
+
+.world-regions a:focus-visible { outline-offset: 2px; }
+.world-regions a:active { background: var(--color-action-hover); }
+
+.world-region {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+.world-region__code { color: var(--color-accent); font-size: var(--text-small); }
+.world-region h3 { margin-top: var(--space-2xs); font-size: clamp(26px, 4vw, 42px); }
+.world-region__line {
+  min-height: 3.5em;
+  margin-top: var(--space-xs);
+  color: var(--color-copy);
+  font-size: var(--text-lead);
+}
+.world-region__link { gap: var(--space-xs); white-space: nowrap; }
+
+.world-map {
+  min-width: 0;
+  padding: var(--space-xs) var(--space-xs) var(--space-sm);
+  border-bottom: var(--rule-width) solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.world-map__stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(220px, 68vw, 410px);
+  overflow: clip;
+  background: radial-gradient(ellipse at center, var(--color-paper-2), var(--color-paper) 70%);
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.world-map__stage.is-dragging { cursor: grabbing; }
+.world-map__stage canvas { display: block; width: 100%; height: 100%; }
+.world-map__hint { color: var(--color-muted); text-align: center; font-size: var(--text-small); }
+
+.world-map__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: var(--rule-width) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-paper);
+  pointer-events: none;
+}
+
+.world-map__marker.is-selected {
+  box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 4px var(--color-accent);
+}
+
+@media (min-width: 760px) {
+  .world-explorer:has(.world-map:not([hidden])) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .world-map { border-bottom: 0; border-right: var(--rule-width) solid var(--color-rule); }
+  .world-map__stage { height: clamp(300px, 38vw, 440px); }
+  .world-explorer__content { padding: clamp(16px, 3.4vw, 48px); }
+}

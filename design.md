@@ -50,7 +50,9 @@ ceremony for local operations.
 
 Globe animation runs only while visible and connected. Skip, ACCESS completion,
 DOM removal and page exit clean up scheduled frames. Reduced motion uses a still
-frame and immediate entry. Other shared interactions have no spatial animation.
+frame and immediate entry. The World Archive's regional globe renders on demand
+and turns in response to direct input or region selection. Region links remain
+usable without WebGL and reduced motion skips the animated turn.
 
 ## Exports
 
