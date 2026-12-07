@@ -24,8 +24,9 @@
     }
   </script>
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./css/terminal-entry.css?v=6">
-  <script src="./js/public-terminal.js?v=4" defer></script>
+  <link rel="stylesheet" href="./css/terminal-entry.css?v=7">
+  <script src="./js/public-terminal.js?v=5" defer></script>
+  <script src="./js/terminal-personnel.js" defer></script>
 </head>
 <body class="terminal-entry">
   <main class="terminal-frame" aria-label="ORACLE 공개 기록 단말">
@@ -40,7 +41,7 @@
             <img src="./assets/images/oracle-terminal-mark-cutout.webp" alt="" width="44" height="44">
             <span>ORACLE<small>한국지부 기록 보관소</small></span>
           </div>
-          <p class="terminal-code"><span>2033</span> / 공개 열람</p>
+          <p class="terminal-code"><span>2033</span> / <b id="terminal-channel">공개 열람</b></p>
         </header>
         <div class="terminal-body">
           <section class="terminal-console" aria-labelledby="terminal-title">
@@ -60,17 +61,18 @@
             <section class="terminal-personnel" aria-labelledby="terminal-personnel-title" hidden>
               <h2 id="terminal-personnel-title">인사 기록 대조</h2>
               <form class="terminal-personnel-form" autocomplete="off">
-                <label for="terminal-personnel-code">암호 <small>대상 간부의 코드명을 입력하세요.</small></label>
+                <label for="terminal-personnel-code">개별 열람 암호</label>
                 <div class="terminal-personnel-row">
-                  <input id="terminal-personnel-code" type="password" maxlength="24" spellcheck="false" autocomplete="off" required>
+                  <input id="terminal-personnel-code" type="password" maxlength="24" spellcheck="false" autocomplete="off" aria-describedby="terminal-personnel-help" required>
                   <button type="submit">확인</button>
                 </div>
+                <p id="terminal-personnel-help"></p>
                 <p class="terminal-personnel-error" id="terminal-personnel-error" role="alert" hidden>인사 기록과 암호가 일치하지 않습니다.</p>
               </form>
-              <div class="terminal-personnel-match" hidden>
-                <p tabindex="-1"></p>
-                <a href="../world.html#personnel">한국지부 인사 기록 <span aria-hidden="true">↗</span></a>
-              </div>
+              <details class="terminal-personnel-hint">
+                <summary>암호 단서</summary>
+                <p></p>
+              </details>
             </section>
           </section>
           <section class="terminal-guide" aria-labelledby="terminal-guide-title">
@@ -82,6 +84,19 @@
             </ol>
           </section>
         </div>
+        <article class="terminal-dossier" aria-labelledby="terminal-dossier-name" hidden>
+          <header>
+            <p class="terminal-dossier__code"></p>
+            <h2 id="terminal-dossier-name" tabindex="-1"></h2>
+            <p class="terminal-dossier__role"></p>
+          </header>
+          <section aria-labelledby="terminal-dossier-heading">
+            <h3 id="terminal-dossier-heading"></h3>
+            <p class="terminal-dossier__record"></p>
+          </section>
+          <blockquote></blockquote>
+          <button class="terminal-dossier__close" type="button"><span aria-hidden="true">←</span> 기록 닫기</button>
+        </article>
         <footer class="terminal-footer">
           <p>통행 허가증, 면회 예약, 사라진 주소.</p>
           <a href="../index.html">게임 안내 <span aria-hidden="true">↗</span></a>
