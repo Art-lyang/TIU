@@ -24,11 +24,9 @@ html:has(.orientation), .orientation { overflow-x: clip; }
 .orientation-reader { display: inline-block; margin-top: var(--space-sm); padding: var(--space-2xs) var(--space-xs); border-left: 1px solid var(--color-accent); background: var(--color-action); color: var(--color-accent); font-size: 13px; }
 .orientation-copy > p:not(.orientation-code, .orientation-reader), .orientation-exit p { max-width: 53ch; margin-top: var(--space-sm); color: var(--color-copy); font-size: 15px; }
 .orientation-copy h2 { font-size: clamp(26px, 4.5vw, 44px); }
-.orientation-steps { display: grid; gap: 0; margin: var(--space-sm) 0 0; padding-left: 0; list-style: none; counter-reset: orientation-step; border-top: 1px solid var(--color-rule); }
-.orientation-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
-.orientation-steps li::before { counter-increment: orientation-step; content: counter(orientation-step, decimal-leading-zero); color: var(--color-accent); font: 14px/1.8 var(--font-mono); }
-.orientation-steps strong { font-size: 15px; }
-.orientation-steps p { color: var(--color-muted); font-size: 14px; }
+.orientation-example { margin-top: var(--space-md); padding: var(--space-sm); border-left: 1px solid var(--color-rule-strong); background: var(--color-paper-2); }
+.orientation-example h3 { color: var(--color-accent); font-size: 15px; }
+.orientation-example p { margin-top: var(--space-xs); color: var(--color-copy); font-size: 14px; }
 .orientation-capture { align-self: center; justify-self: center; width: min(100%, 300px); margin: 0; }
 .orientation-capture img { width: 100%; height: auto; border: 1px solid var(--color-rule-strong); }
 .orientation-capture figcaption { margin-top: var(--space-xs); color: var(--color-muted); font-size: 12px; }
