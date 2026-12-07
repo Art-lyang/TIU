@@ -4,7 +4,9 @@
 (function(){
   var canvas=document.getElementById('globe');
   if(!canvas||typeof GLOBE_LAND==='undefined')return;
+  var embedded=canvas.hasAttribute('data-embedded');
   var ctx=canvas.getContext('2d');
+  if(!ctx)return;
   var DPR=Math.min(2,window.devicePixelRatio||1);
   var W,H,R,CX,CY;
   var frame=0, stopped=false, observer;
@@ -12,7 +14,7 @@
     W=canvas.clientWidth;H=canvas.clientHeight;
     canvas.width=W*DPR;canvas.height=H*DPR;
     ctx.setTransform(DPR,0,0,DPR,0,0);
-    R=Math.min(W,H)*0.345;CX=W/2;CY=H*0.46;
+    R=Math.min(W,H)*(embedded?0.41:0.345);CX=W/2;CY=H*(embedded?0.5:0.46);
   }
   resize();window.addEventListener('resize',onResize);
 
@@ -39,33 +41,37 @@
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
   function schedule(){
-    if(!frame&&!stopped&&!reduced&&mode!=='done'&&!document.hidden&&canvas.isConnected)frame=requestAnimationFrame(draw);
+    if(!frame&&!stopped&&!reduced&&(!embedded||mode==='target')&&mode!=='done'&&!document.hidden&&canvas.isConnected)frame=requestAnimationFrame(draw);
   }
   function stop(){
     if(stopped)return;
     stopped=true;mode='done';cancelAnimationFrame(frame);frame=0;
     window.removeEventListener('resize',onResize);
     document.removeEventListener('visibilitychange',onVisibility);
-    window.removeEventListener('pagehide',stop);
+    window.removeEventListener('pagehide',onPageHide);
     motionQuery.removeEventListener('change',onMotionChange);
     if(observer)observer.disconnect();
     if(btn)btn.removeEventListener('click',onAccess);
     if(window.__stopGlobe===stop)delete window.__stopGlobe;
   }
-  function onResize(){if(stopped)return;resize();if(reduced)draw(performance.now());}
+  function onResize(){if(stopped)return;resize();if(reduced||embedded&&mode==='idle')draw(performance.now());}
   function onVisibility(){
     cancelAnimationFrame(frame);frame=0;
     if(!canvas.isConnected){stop();return;}
-    if(!document.hidden){t0=performance.now();if(reduced)draw(t0);else schedule();}
+    if(!document.hidden){t0=performance.now();if(reduced||embedded&&mode==='idle')draw(t0);else schedule();}
   }
   function onMotionChange(event){
     reduced=event.matches;cancelAnimationFrame(frame);frame=0;t0=performance.now();
-    if(reduced&&mode!=='idle'){go();return;}
+    if(reduced&&mode!=='idle'){
+      if(!embedded){go();return;}
+      finishEmbedded();
+    }
     if(reduced)draw(t0);else schedule();
   }
+  function onPageHide(event){if(!embedded||!event.persisted)stop();}
   window.__stopGlobe=stop;
   document.addEventListener('visibilitychange',onVisibility);
-  window.addEventListener('pagehide',stop);
+  window.addEventListener('pagehide',onPageHide);
   motionQuery.addEventListener('change',onMotionChange);
   observer=new MutationObserver(function(){if(!canvas.isConnected)stop();});
   observer.observe(document.body,{childList:true,subtree:true});
@@ -87,12 +93,12 @@
     if(stopped||!canvas.isConnected){stop();return;}
     if(document.hidden)return;
     var dt=(now-t0)/1000;t0=now;
-    if(mode==='idle'&&!reduced){lam+=dt*0.055;}
+    if(mode==='idle'&&!reduced&&!embedded){lam+=dt*0.055;}
     else if(mode==='target'){
-      modeT+=dt/1.15;var k=ease(Math.min(1,modeT));
+      modeT+=dt/(embedded?0.65:1.15);var k=ease(Math.min(1,modeT));
       lam=startLam+(TARGET_LAM-startLam)*k;
       phi=startPhi+(TARGET_PHI-startPhi)*k;
-      if(modeT>=1){mode='dive';modeT=0;}
+      if(modeT>=1){if(embedded)finishEmbedded();else{mode='dive';modeT=0;}}
     }else if(mode==='dive'){
       modeT+=dt/0.9;var k2=ease(Math.min(1,modeT));
       zoom=1+k2*3.4;
@@ -140,7 +146,7 @@
     }
 
     // 관측 노드
-    var pulse=reduced?0:(Math.sin(now/380)+1)/2;
+    var pulse=reduced||embedded?0:(Math.sin(now/380)+1)/2;
     for(var n=0;n<NODES.length;n++){
       var nd=NODES[n],pp=project(nd.lon,nd.lat);
       if(pp.z<=0.02)continue;
@@ -168,9 +174,25 @@
 
   function go(){stop();if(window.__introDone){window.__introDone();}else{location.href='./manual.html';}}
 
-  var btn=document.getElementById('access');
+  var btn=document.getElementById(embedded?'game-network-play':'access');
+  var status=embedded?document.getElementById('game-network-status'):null;
+  function finishEmbedded(){
+    mode='idle';lam=TARGET_LAM;phi=TARGET_PHI;
+    if(status)status.textContent='한국지부 KR-INIT-001을 표시했습니다.';
+    btn.removeAttribute('aria-disabled');
+  }
   function onAccess(e){
     e.preventDefault();
+    if(embedded){
+      if(mode==='target')return;
+      status.hidden=false;
+      if(reduced){finishEmbedded();draw(performance.now());return;}
+      status.textContent='한국지부 관측 지점으로 이동 중…';
+      btn.setAttribute('aria-disabled','true');
+      lam=TARGET_LAM-0.72;phi=12*DEG;
+      startLam=lam;startPhi=phi;mode='target';modeT=0;t0=performance.now();
+      schedule();return;
+    }
     if(reduced||mode!=='idle'){go();return}
     btn.classList.add('is-armed');
     var body=document.body;if(body)body.classList.add('is-accessing');
@@ -184,5 +206,6 @@
   }
   if(btn)btn.addEventListener('click',onAccess);
 
-  if(reduced)draw(performance.now());else schedule();
+  if(reduced||embedded)draw(performance.now());else schedule();
+  if(embedded){canvas.classList.add('is-ready');btn.hidden=false;status.hidden=false;}
 })();

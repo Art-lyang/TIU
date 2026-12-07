@@ -7,8 +7,10 @@ system across the site rather than selecting a new theme for each page.
 
 ## Genre and macrostructure family
 
-- World home: Photographic, with the existing cinematic scene and left-aligned copy.
-- Game overview: the existing command dashboard and optional globe introduction.
+- World home: Photographic entry followed by a public index, a five-minute primer,
+  regional exploration and selected incident records. The guest terminal is optional.
+- Game overview: photographic entry, actual gameplay, the Korea branch with an
+  optional observation sequence, and links into the existing documents.
 - Guides: Long Document; a readable sequence followed by reference material.
 - Records and reference: Catalogue; search, categories and accessible disclosures.
 - Navigation: two primary areas, World and Game, with a contextual index in a native

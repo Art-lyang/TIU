@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TERMINAL SESSION — ORACLE 한국지부</title>
   <meta name="description" content="ORACLE 한국지부 지휘관이 되어 봉쇄·자원·신뢰·평가를 관리하는 한국 SF 카드 지휘 내러티브 게임 TERMINAL SESSION.">
-  <meta name="theme-color" content="#020806">
-  <link rel="icon" href="./assets/brand/oracle-logo.png">
+  <meta name="theme-color" content="#080f0d">
+  <link rel="icon" href="./assets/brand/terminal-session-icon.png">
   <link rel="canonical" href="https://art-lyang.github.io/TIU/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TERMINAL SESSION — TIU">
@@ -15,134 +15,10 @@
   <meta property="og:image" content="https://art-lyang.github.io/TIU/assets/game/release-keyart.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./assets/fonts/fonts.css?v=1">
-  <link rel="stylesheet" href="./css/index-oracle.css?v=2">
-  <style>
-    /* ── 인트로 게이트 (지구본 접속 연출 — 이 페이지 전용이라 인라인 유지) ── */
-    :root{ --intro-green:#4ade96; --intro-green-line:rgba(74,222,150,.34); }
-    #intro-gate{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;overflow:hidden;background:#050607}
-    #intro-gate.is-done{opacity:0;pointer-events:none;transition:opacity .7s ease}
-    body.has-intro{overflow:hidden}
-    .intro-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center}
-    .intro-stage::before{content:"";position:absolute;inset:0;background:url("./assets/brand/oracle-logo.png") center 42% / min(78vmin,700px) no-repeat;opacity:.08;filter:blur(1.2px) saturate(.6)}
-    #globe{position:absolute;inset:0;width:100%;height:100%;display:block}
-    .intro-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
-      background:radial-gradient(125% 92% at 50% 46%, transparent 38%, rgba(3,5,7,.30) 74%, rgba(3,5,7,.72) 100%)}
-    .intro-frame{position:absolute;inset:14px;z-index:2;pointer-events:none}
-    .intro-frame i{position:absolute;width:24px;height:24px;border:1px solid var(--intro-green-line)}
-    .intro-frame .tl{top:0;left:0;border-right:0;border-bottom:0}
-    .intro-frame .tr{top:0;right:0;border-left:0;border-bottom:0}
-    .intro-frame .bl{bottom:0;left:0;border-right:0;border-top:0}
-    .intro-frame .br{bottom:0;right:0;border-left:0;border-top:0}
-    .intro-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;z-index:3;font-family:var(--mono)}
-    .intro-top .sig{font-size:.72rem;letter-spacing:.14em;color:rgba(245,241,232,.66)}
-    .intro-top .sig strong{display:block;color:#f5f1e8;font-size:.86rem;letter-spacing:.1em}
-    .intro-tele{margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:.6rem;letter-spacing:.1em;color:rgba(245,241,232,.5)}
-    .intro-tele b{color:rgba(74,222,150,.7);font-weight:400}
-    .intro-live{display:flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.12em;color:var(--intro-green)}
-    .intro-live .bars{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
-    .intro-live .bars span{width:2px;background:var(--intro-green);animation:introBars 1.1s ease-in-out infinite}
-    .intro-live .bars span:nth-child(1){height:4px;animation-delay:0s}
-    .intro-live .bars span:nth-child(2){height:7px;animation-delay:.15s}
-    .intro-live .bars span:nth-child(3){height:11px;animation-delay:.3s}
-    .intro-live .dot{width:6px;height:6px;border-radius:50%;background:var(--intro-green);animation:introBlink 1.6s steps(2) infinite}
-    @keyframes introBlink{50%{opacity:.35}}
-    @keyframes introBars{0%,100%{transform:scaleY(.4);opacity:.55}50%{transform:scaleY(1);opacity:1}}
-    .intro-cta{position:absolute;left:0;right:0;bottom:max(38px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:15px;z-index:3;padding:0 20px}
-    .intro-kicker{font-family:var(--mono);font-size:.6rem;letter-spacing:.4em;color:rgba(74,222,150,.72)}
-    .intro-title{margin:0;font-family:var(--mono);font-size:.78rem;letter-spacing:.34em;color:rgba(245,241,232,.74);text-align:center}
-    .intro-game{margin:0;font-size:.84rem;letter-spacing:.02em;color:rgba(245,241,232,.82);text-align:center;line-height:1.5}
-    .intro-game b{color:#f5f1e8;font-weight:700}
-    .intro-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
-    .intro-demo{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--intro-green);border-bottom:1px solid rgba(74,222,150,.4);padding-bottom:2px;transition:color .2s,border-color .2s;text-decoration:none}
-    .intro-demo:hover,.intro-demo:focus-visible{color:#8df0bd;border-color:#8df0bd;outline:none}
-    .access-btn{position:relative;font-family:var(--mono);font-size:1rem;font-weight:700;letter-spacing:.22em;color:var(--intro-green);background:rgba(74,222,150,.06);border:1px solid rgba(74,222,150,.55);padding:16px 46px;min-height:54px;cursor:pointer;overflow:hidden;transition:background .2s,box-shadow .2s,color .2s,letter-spacing .2s}
-    .access-btn::before{content:"";position:absolute;left:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(74,222,150,.22),transparent);transform:skewX(-18deg);transition:left .5s ease}
-    .access-btn:hover,.access-btn:focus-visible{background:rgba(74,222,150,.14);box-shadow:0 0 26px rgba(74,222,150,.28);letter-spacing:.26em;outline:none}
-    .access-btn:hover::before,.access-btn:focus-visible::before{left:130%}
-    .access-btn .tick{position:absolute;width:7px;height:7px;border:1px solid var(--intro-green);opacity:.65}
-    .access-btn .tick.tl{top:5px;left:5px;border-right:0;border-bottom:0}
-    .access-btn .tick.tr{top:5px;right:5px;border-left:0;border-bottom:0}
-    .access-btn .tick.bl{bottom:5px;left:5px;border-right:0;border-top:0}
-    .access-btn .tick.br{bottom:5px;right:5px;border-left:0;border-top:0}
-    .access-btn.is-armed{color:#0a0f0c;background:var(--intro-green);box-shadow:0 0 40px rgba(74,222,150,.5)}
-    .access-btn.is-armed .tick{border-color:#0a0f0c;opacity:.5}
-    .intro-skip{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:rgba(245,241,232,.58);transition:color .2s;background:none;border:0;padding:0;cursor:pointer}
-    .intro-skip:hover,.intro-skip:focus-visible{color:var(--amber);outline:none}
-    .intro-foot{position:absolute;bottom:10px;right:14px;z-index:3;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:rgba(245,241,232,.44)}
-    @keyframes introRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-    .intro-anim{animation:introRise .7s cubic-bezier(.2,.7,.2,1) backwards}
-    .intro-top{animation-delay:.15s}
-    .intro-kicker{animation-delay:.5s}.intro-title{animation-delay:.62s}.intro-game{animation-delay:.68s}
-    .access-btn{animation-delay:.76s}.intro-links{animation-delay:.9s}.intro-foot{animation-delay:1s}
-    .intro-frame{animation:introFrame 1s ease .3s backwards}
-    @keyframes introFrame{from{opacity:0}to{opacity:1}}
-    .is-accessing .intro-cta,.is-accessing .intro-top,.is-accessing .intro-frame,.is-accessing .intro-vignette{opacity:0;transition:opacity .8s ease}
-    @media (max-width:560px){
-      .intro-frame{inset:10px}
-      .intro-tele{display:none}
-      .access-btn{padding:15px 38px;font-size:.94rem}
-      .intro-title{font-size:.72rem;letter-spacing:.28em}
-    }
-    @media (prefers-reduced-motion: reduce){
-      .intro-live .bars span,.intro-live .dot{animation:none}
-      .intro-anim,.intro-frame{animation:none}
-      .access-btn::before{display:none}
-    }
-  </style>
-  <link rel="stylesheet" href="./css/archive-theme.css?v=20261015">
+  <link rel="stylesheet" href="./css/game-home.css?v=20261207">
 </head>
 <body class="game-home">
-<a class="site-skip" href="#top">본문으로 건너뛰기</a>
-  <div id="intro-gate">
-    <div class="intro-stage">
-      <canvas id="globe" aria-label="ORACLE 전 지구 관측망 지구본"></canvas>
-      <div class="intro-vignette" aria-hidden="true"></div>
-      <div class="intro-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-      <div class="intro-top intro-anim">
-        <div class="sig">
-          <strong>ORACLE</strong>GLOBAL OBSERVATION NETWORK
-          <div class="intro-tele">
-            <span>OBS NODES <b>07</b> · CONTAINMENT <b>97.3%</b></span>
-            <span>KR-INIT-001 · 37.52°N 129.11°E</span>
-          </div>
-        </div>
-        <span class="intro-live"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>LIVE FEED<span class="dot" aria-hidden="true"></span></span>
-      </div>
-      <div class="intro-cta">
-        <span class="intro-kicker intro-anim">KOREAN BRANCH TERMINAL</span>
-        <p class="intro-title intro-anim">KR-INIT-001 — 접속 대기</p>
-        <p class="intro-game intro-anim"><b>TERMINAL SESSION</b> — 한국 SF 카드 지휘 내러티브 게임</p>
-        <button id="access" class="access-btn intro-anim" type="button">ACCESS — 접속<span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span></button>
-        <div class="intro-links intro-anim">
-          <a class="intro-demo" href="https://play.google.com/store/apps/details?id=io.github.artlyang.tiucard" target="_blank" rel="noopener noreferrer">Google Play에서 보기 →</a>
-          <button id="intro-skip" class="intro-skip" type="button">연출 없이 바로 열기 →</button>
-        </div>
-      </div>
-      <span class="intro-foot intro-anim">CLASSIFIED DISTRIBUTION</span>
-    </div>
-  </div>
-  <script>
-    (function(){
-      var gate=document.getElementById('intro-gate');
-      var seen=false;
-      try{seen=sessionStorage.getItem('tiuIntroSeen')==='1'}catch(e){}
-      if(seen){gate.remove();return}
-      document.body.classList.add('has-intro');
-      window.__introDone=function(){
-        var g=document.getElementById('intro-gate');
-        if(!g)return;
-        if(window.__stopGlobe)window.__stopGlobe();
-        try{sessionStorage.setItem('tiuIntroSeen','1')}catch(e){}
-        g.classList.add('is-done');
-        document.body.classList.remove('has-intro');
-        document.body.classList.remove('is-accessing');
-        setTimeout(function(){g.remove()},750);
-      };
-      var skip=document.getElementById('intro-skip');
-      if(skip)skip.addEventListener('click',function(){window.__introDone()});
-    })();
-  </script>
-  <div class="screen-noise" aria-hidden="true"></div>
+  <a class="site-skip" href="#top">본문으로 건너뛰기</a>
   <header class="site-header" data-site-header><div class="header-inner">
 <a class="wordmark" href="./lore/index.html" aria-label="TIU 세계관 홈"><b>TIU</b><span>WORLD ARCHIVE</span></a>
 <nav class="area-nav" aria-label="TIU 주요 영역"><a href="./lore/index.html" data-nav-copy="areaWorld">세계관</a><a href="./index.html" data-nav-copy="areaGame" aria-current="location">게임 안내</a></nav>
@@ -150,77 +26,76 @@
 <nav class="menu-group" aria-label="세계관 목차"><p data-nav-copy="loreGroup">세계관 읽기</p><a href="./lore/index.html" data-nav-copy="lore0">세계 개요</a><a href="./lore/korea.html" data-nav-copy="lore1">한국 기록</a><a href="./lore/records.html" data-nav-copy="lore2">사건과 단서</a><a href="./lore/nations.html" data-nav-copy="lore3">세계 각지</a></nav>
 <nav class="menu-group" aria-label="게임 목차"><p data-nav-copy="gameGroup">게임과 자료</p><a href="./index.html" aria-current="page" data-nav-copy="game0">게임 소개</a><a href="./manual.html" data-nav-copy="game1">운용 안내</a><a href="./world.html" data-nav-copy="game2">한국지부 인물</a><a href="./database.html" data-nav-copy="game3">용어 · SPEC</a><a href="./play-guide.html" data-nav-copy="game4">플레이 가이드</a><a href="./archive.html" data-nav-copy="game5">게임 자료 색인</a></nav></div></div></details></div></header>
 
-  <main class="dashboard" id="top">
-    <section class="hero panel">
-      <div class="hero-copy">
-        <p class="eyebrow">ORACLE KOREA BRANCH // KR-INIT-001</p>
-        <h1>TERMINAL<br>SESSION</h1>
-        <p class="subtitle">한국지부 지휘관용 원격 통제 인터페이스</p>
-        <p class="hero-desc">카드를 좌우로 밀어 봉쇄·자원·신뢰·평가를 조정하고, 제한된 정보 속에서 한국지부의 생존을 결정하십시오.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://play.google.com/store/apps/details?id=io.github.artlyang.tiucard" target="_blank" rel="noopener noreferrer">Google Play에서 보기</a>
-          <a class="button" href="https://tiu-art.itch.io/terminal-session-demo" target="_blank" rel="noopener noreferrer">무료 데모</a>
-          <a class="button" href="./play-guide.html">플레이 방법</a>
-          <a class="button" href="./lore/">TIU 세계관 둘러보기</a>
+  <main id="top">
+    <section class="game-hero" aria-labelledby="game-title">
+      <img class="game-hero__image" src="./lore/assets/images/command-room.webp" width="1600" height="900" alt="" fetchpriority="high">
+      <div class="game-shell game-hero__inner">
+        <p class="game-code game-hero__branch"><img src="./assets/brand/terminal-session-icon.png" width="28" height="28" alt="">ORACLE 한국지부 · KR-INIT-001</p>
+        <h1 id="game-title">TERMINAL<br>SESSION</h1>
+        <p class="game-hero__lead">방벽을 지키는 일은<br>한 장의 카드에서 시작됩니다.</p>
+        <p class="game-hero__desc">재난 이후의 한국. 지휘관이 되어 들어오는 보고를 읽고, 카드를 좌우로 밀어 다음 결정을 내리세요.</p>
+        <div class="game-actions">
+          <a class="game-action game-action--primary" href="https://play.google.com/store/apps/details?id=io.github.artlyang.tiucard" target="_blank" rel="noopener noreferrer">Google Play에서 보기</a>
+          <a class="game-action" href="https://tiu-art.itch.io/terminal-session-demo" target="_blank" rel="noopener noreferrer">무료 데모</a>
+        </div>
+        <a class="game-text-link" href="#how-it-plays">플레이 방식 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="game-shell game-play" id="how-it-plays" aria-labelledby="game-play-title">
+      <figure class="game-capture">
+        <img src="./assets/game/play-command.png" alt="네 가지 지표와 두 선택지가 보이는 실제 게임 화면" width="1080" height="1920" loading="lazy">
+        <figcaption>실제 게임 화면</figcaption>
+      </figure>
+      <div class="game-play__copy">
+        <h2 id="game-play-title">같은 보고를 받아도,<br>결정은 달라집니다.</h2>
+        <p>시민을 지키고, 부족한 보급을 나누고, 간부들의 의견을 듣습니다. 한쪽을 살리는 결정이 다른 지표를 흔들 수 있습니다.</p>
+        <dl class="game-metrics">
+          <div><dt>봉쇄</dt><dd>경계선과 현장을 지킵니다.</dd></div>
+          <div><dt>자원</dt><dd>지부의 보급과 물자를 관리합니다.</dd></div>
+          <div><dt>신뢰</dt><dd>사람들이 지휘관의 판단을 어떻게 받아들이는지 보여줍니다.</dd></div>
+          <div><dt>평가</dt><dd>상부가 지부의 운용을 어떻게 판단하는지 보여줍니다.</dd></div>
+        </dl>
+        <a class="game-text-link" href="./play-guide.html">첫 플레이 가이드 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="game-branch" aria-labelledby="game-branch-title">
+      <div class="game-shell game-branch__inner">
+        <div class="game-network">
+          <canvas id="globe" data-embedded aria-hidden="true"></canvas>
+          <div class="game-network__fallback" aria-hidden="true"><span>KR-INIT-001</span></div>
+        </div>
+        <div class="game-branch__copy">
+          <p class="game-code">KR-INIT-001</p>
+          <h2 id="game-branch-title">한국지부에<br>접속합니다.</h2>
+          <p>동해안 방벽 가까이에서 지휘가 시작됩니다. 현장에 들어가기 전에 지부의 임무와 함께 일할 사람들을 확인할 수 있습니다.</p>
+          <button class="game-action" id="game-network-play" type="button" hidden>관측망 연출 재생</button>
+          <p id="game-network-status" class="game-network__status" role="status" hidden></p>
+          <div class="game-branch__links">
+            <a class="game-text-link" href="./manual.html">지부 운용 안내 <span aria-hidden="true">→</span></a>
+            <a class="game-text-link" href="./world.html#personnel">지휘부 인물 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
-      <div class="hero-map" aria-label="한국지부 지휘 구역 지도">
-        <img src="./assets/hero/korea-command-map-generated.png" alt="한국지부 지휘 구역 지도">
-        <div class="map-label"><span>ACTIVE NODE</span><b>KR-INIT-001</b><em>37.52°N / 129.11°E</em></div>
+    </section>
+
+    <section class="game-shell game-records" aria-labelledby="game-records-title">
+      <h2 id="game-records-title">방벽 안쪽에는<br>다른 이야기가 있습니다.</h2>
+      <div class="game-records__links">
+        <a href="./lore/"><strong>TIU 세계관</strong><span>변이 이후에도 계속되는 일상</span><i aria-hidden="true">→</i></a>
+        <a href="./archive.html"><strong>게임 자료 색인</strong><span>게임에 등장하는 사건과 지역</span><i aria-hidden="true">→</i></a>
+        <a href="./database.html"><strong>용어 · SPEC</strong><span>보고서에서 만나는 용어와 이변체</span><i aria-hidden="true">→</i></a>
       </div>
-    </section>
-
-    <section class="brief panel">
-      <header class="panel-head"><h2>지휘관실 속보</h2><span>LIVE FEED</span><a href="./archive.html">전체 기록 →</a></header>
-      <div class="feed-list">
-        <article><b class="tag danger">긴급</b><div><h3>해안 격리선 외부 활동 감지</h3><p>강원도 동해안 격리선 외부에서 미확인 열원 신호가 감지되었습니다.</p></div><time>02:17</time></article>
-        <article><b class="tag amber">경고</b><div><h3>이변체 활동 증가 보고</h3><p>강원 감시 구역 내부의 활동 수치가 상승했습니다.</p></div><time>01:02</time></article>
-        <article><b class="tag">보고</b><div><h3>NADL 대한민국 봉쇄율 업데이트</h3><p>현재 봉쇄선은 안정적으로 유지되고 있습니다.</p></div><time>00:19</time></article>
-      </div>
-    </section>
-
-    <section class="status panel">
-      <header class="panel-head"><h2>대한민국 봉쇄 현황</h2><span>GLOBAL LINK</span></header>
-      <div class="status-map"><img src="./assets/hero/korea-command-map.svg" alt="대한민국 지휘 구역 개략도"></div>
-      <div class="status-metric"><span>NADL LOCKDOWN PROTOCOL</span><strong>97.3%</strong><em>STABLE / 24H</em></div>
-      <a class="panel-link" href="./world.html">전체 지역 현황 보기 →</a>
-    </section>
-
-    <section class="game panel">
-      <header class="panel-head"><h2>TERMINAL SESSION</h2><span>CARD GAME</span></header>
-      <div class="game-art"><img src="./assets/game/release-keyart.png" alt="TERMINAL SESSION 게임 키아트"></div>
-      <p>당신의 선택이 기지의 생존과 다음 기록을 결정합니다.</p>
-      <a class="panel-link" href="./play-guide.html">플레이 방식 확인 →</a>
-    </section>
-
-    <section class="archive panel">
-      <header class="panel-head"><h2>기밀 아카이브</h2><span>ARCHIVE</span></header>
-      <a href="./archive.html"><i>01</i><span><b>세계 · 재난 기록</b><small>WORLD RECORDS</small></span><em>5건</em></a>
-      <a href="./archive.html"><i>02</i><span><b>한국권 기록</b><small>KOREA RECORDS</small></span><em>12건</em></a>
-      <a href="./archive.html"><i>03</i><span><b>이변체 기록</b><small>ABERRANT FILES</small></span><em>10건</em></a>
-      <a href="./database.html"><i>04</i><span><b>용어 · SPEC 데이터베이스</b><small>DATABASE</small></span><em>16건</em></a>
-    </section>
-
-    <section class="commander panel">
-      <header class="panel-head"><h2>지휘부 인원</h2><span>PERSONNEL</span></header>
-      <div class="commander-body">
-        <img src="./assets/personnel/kr-lee-jungchul.png" alt="이중철 지휘관">
-        <div><h3>이중철</h3><p>COMMANDER<br>PILEHEAD</p><dl><dt>소속</dt><dd>ORACLE 한국지부</dd><dt>경력</dt><dd>전직 특수전 장교</dd><dt>임무</dt><dd>대한민국 봉쇄 체계 관찰 및 지원</dd></dl></div>
-      </div>
-      <div class="staff-grid">
-        <a class="staff-card" href="./world.html"><img src="./assets/personnel/kr-seo-haeun.png" alt="서하은"><span><b>서하은</b><small>부지휘관 · DATA ANALYSIS</small></span></a>
-        <a class="staff-card" href="./world.html"><img src="./assets/personnel/kr-kang-doyun.png" alt="강도윤"><span><b>강도윤</b><small>전술지휘 · FIELD COMMAND</small></span></a>
-        <a class="staff-card" href="./world.html"><img src="./assets/personnel/kr-yoon-sejin.png" alt="윤세진"><span><b>윤세진</b><small>의료·연구 · MEDICAL / RESEARCH</small></span></a>
-        <a class="staff-card" href="./world.html"><img src="./assets/personnel/kr-lim-jaehyuk.png" alt="임재혁"><span><b>임재혁</b><small>보안·기술 · SYSTEM / SECURITY</small></span></a>
-      </div>
-      <a class="panel-link" href="./world.html">전체 인물 파일 열람 →</a>
     </section>
   </main>
 
-  <footer class="footer"><a href="./lore/">TIU WORLD ARCHIVE</a><span>ORACLE KOREA BRANCH / KR-INIT-001</span><span><i class="live-dot"></i> SYSTEM STATUS: NOMINAL</span><span>CLASSIFIED DISTRIBUTION</span><a class="footer-area" href="./lore/" data-nav-copy="areaWorld">세계관</a><a class="footer-area" href="./index.html" data-nav-copy="areaGame">게임 안내</a></footer>
-  <script src="./js/kor-init.js?v=20261015"></script>
-  <script src="./js/globe-data.js"></script>
-  <script src="./js/globe-intro.js?v=20261015"></script>
-<script src="./lore/js/site-navigation.js?v=20261015"></script>
+  <footer class="game-shell game-footer">
+    <span>TIU / TERMINAL SESSION</span>
+    <a class="game-text-link" href="./lore/">세계관</a>
+    <a class="game-text-link" href="./index.html" aria-current="page">게임 안내</a>
+  </footer>
+  <script src="./js/game-network.js?v=1" defer></script>
+  <script src="./lore/js/site-navigation.js?v=20261015"></script>
 </body>
 </html>
