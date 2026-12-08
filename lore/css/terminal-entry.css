@@ -147,6 +147,7 @@ a { color: inherit; text-decoration: none; }
 .terminal-archive-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .terminal-frame[data-personnel] { min-height: max(870px, min(149vw, 920px)); }
 .terminal-frame[data-dossier] { min-height: max(720px, min(149vw, 820px)); }
+.terminal-frame[data-dossier][data-trace] { min-height: max(905px, min(158vw, 960px)); }
 .terminal-frame[data-archive] { min-height: 1020px; }
 [data-dossier] .terminal-screen::before, [data-archive] .terminal-screen::before { content: none; }
 .terminal-archive { display: grid; gap: var(--space-sm); align-content: start; flex: 1; width: min(100%, 880px); margin-inline: auto; padding-block: var(--space-sm); }
@@ -172,8 +173,15 @@ a { color: inherit; text-decoration: none; }
 .terminal-dossier h3 { margin: 0 0 var(--space-xs); color: var(--color-accent); font-size: 17px; }
 .terminal-dossier__record { max-width: 56ch; color: var(--color-copy); font-size: 15px; line-height: 1.7; }
 .terminal-dossier blockquote { margin: 0; padding: var(--space-xs); border-left: 2px solid var(--color-rule-strong); background: var(--color-action); color: var(--color-copy); font-size: 14px; }
-.terminal-dossier__close { justify-self: start; min-height: 44px; padding-inline: var(--space-xs); border: 1px solid var(--color-rule-strong); background: var(--color-action); color: var(--color-accent); cursor: pointer; font-size: 13px; }
-.terminal-dossier__close:hover { background: var(--color-action-hover); }
+.terminal-dossier__trace { padding: var(--space-xs); border: 1px solid var(--color-rule-strong); background: var(--display-dark); }
+.terminal-dossier__trace h3 { color: var(--color-accent); font-size: 14px; }
+.terminal-dossier__trace p { color: var(--color-copy); font-size: 14px; }
+.terminal-dossier__trace button { margin-top: var(--space-xs); }
+.terminal-dossier__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.terminal-trail-back, .terminal-dossier button { justify-self: start; min-height: 44px; padding-inline: var(--space-xs); border: 1px solid var(--color-rule-strong); background: var(--color-action); color: var(--color-accent); cursor: pointer; font-size: 13px; }
+.terminal-trail-back:hover, .terminal-dossier button:hover { background: var(--color-action-hover); }
+.terminal-personnel .terminal-trail-back { display: block; width: fit-content; }
+.terminal-frame[data-personnel]:not([data-dossier], [data-archive]):has(.terminal-personnel .terminal-trail-back:not([hidden])) { min-height: max(950px, min(153vw, 1010px)); }
 
 .terminal-guide { min-width: 0; padding: var(--space-xs); border: 1px solid var(--color-rule-strong); background: var(--display-dark); }
 .terminal-guide h2 { margin: 0; color: var(--color-accent); font-size: 15px; line-height: 1.35; letter-spacing: -.03em; }
@@ -199,7 +207,9 @@ a { color: inherit; text-decoration: none; }
   }
   .terminal-screen { padding: clamp(14px, 2.2vw, 32px); }
   .terminal-frame[data-personnel] { min-height: clamp(950px, 70vw, 1000px); }
-  .terminal-frame[data-dossier] { min-height: clamp(735px, 66.67vw, 880px); }
+  .terminal-frame[data-dossier] { min-height: clamp(795px, 66.67vw, 880px); }
+  .terminal-frame[data-dossier][data-trace] { min-height: clamp(990px, 74vw, 1060px); }
+  .terminal-frame[data-personnel]:not([data-dossier], [data-archive]):has(.terminal-personnel .terminal-trail-back:not([hidden])) { min-height: clamp(1020px, 76vw, 1100px); }
   .terminal-frame[data-archive] { min-height: clamp(895px, 70vw, 970px); }
   .terminal-archive__body { grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr); }
   .terminal-frame[data-personnel] .terminal-body { padding-block: var(--space-xs); }

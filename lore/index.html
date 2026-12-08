@@ -24,9 +24,9 @@
     }
   </script>
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./css/terminal-entry.css?v=8">
+  <link rel="stylesheet" href="./css/terminal-entry.css?v=10">
   <script src="./js/public-terminal.js?v=5" defer></script>
-  <script src="./js/terminal-personnel.js?v=2" defer></script>
+  <script src="./js/terminal-personnel.js?v=3" defer></script>
 </head>
 <body class="terminal-entry">
   <main class="terminal-frame" aria-label="ORACLE 공개 기록 단말">
@@ -67,9 +67,10 @@
                   <button type="submit">확인</button>
                 </div>
                 <p id="terminal-personnel-help"></p>
-                <p class="terminal-personnel-error" id="terminal-personnel-error" role="alert" hidden>인사 기록과 암호가 일치하지 않습니다.</p>
+                <p class="terminal-personnel-error" id="terminal-personnel-error" role="alert" hidden>이 인사 색인에 일치하는 기록이 없습니다.</p>
               </form>
               <a class="terminal-archive-link" href="#shift-index">교대 자료 색인 <span aria-hidden="true">↗</span></a>
+              <button class="terminal-trail-back" type="button" hidden>직전 기록 다시 읽기</button>
             </section>
           </section>
           <section class="terminal-guide" aria-labelledby="terminal-guide-title">
@@ -109,7 +110,15 @@
             <p class="terminal-dossier__record"></p>
           </section>
           <blockquote></blockquote>
-          <button class="terminal-dossier__close" type="button"><span aria-hidden="true">←</span> 기록 닫기</button>
+          <aside class="terminal-dossier__trace" aria-labelledby="terminal-dossier-trace-title" hidden>
+            <h3 id="terminal-dossier-trace-title">이관 메모</h3>
+            <p></p>
+            <button type="button">다음 기록 대조 <span aria-hidden="true">→</span></button>
+          </aside>
+          <div class="terminal-dossier__actions">
+            <button class="terminal-trail-back" type="button" hidden>직전 기록 다시 읽기</button>
+            <button class="terminal-dossier__close" type="button"><span aria-hidden="true">←</span> 기록 닫기</button>
+          </div>
         </article>
         <footer class="terminal-footer">
           <a class="terminal-archive-link" href="#shift-index">교대 자료 열람 <span aria-hidden="true">↗</span></a>
