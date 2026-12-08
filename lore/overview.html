@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./assets/fonts/fonts.css"><link rel="stylesheet" href="./css/lore.css?v=20261015">
 <link rel="stylesheet" href="./css/world-explorer.css?v=1">
 <link rel="stylesheet" href="./css/world-home.css?v=2">
-<link rel="stylesheet" href="./css/world-discoveries.css">
+<link rel="stylesheet" href="./css/world-discoveries.css?v=2">
 </head><body data-page="index"><a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header" data-site-header><div class="header-inner">
 <a class="wordmark" href="./overview.html" aria-label="TIU 세계관 홈"><b>TIU</b><span>WORLD ARCHIVE</span></a>
@@ -42,9 +42,16 @@
 </section>
 
 <section class="discovery-collection shell" id="discovered-records" aria-labelledby="discovered-title">
-  <h2 id="discovered-title">발견한 기록</h2>
+  <header class="discovery-head"><h2 id="discovered-title">발견한 기록</h2><p class="discovery-counter" role="status"></p></header>
   <p>열어 본 자료는 같은 브라우저에서 다시 읽을 수 있습니다.</p>
   <p class="discovery-empty">아직 열린 기록이 없습니다. <a class="text-link" href="./index.html#shift-index">한국지부 교대 자료에서 시작하기 →</a></p>
+  <div class="discovery-filters" role="group" aria-label="발견한 기록 분류" hidden>
+    <button type="button" data-record-type="all" aria-pressed="true">전체</button>
+    <button type="button" data-record-type="personnel" aria-pressed="false">한국지부</button>
+    <button type="button" data-record-type="world" aria-pressed="false">세계관</button>
+    <button type="button" data-record-type="log" aria-pressed="false">게임 LOG</button>
+  </div>
+  <p class="discovery-no-match" hidden>이 분류에서 발견한 기록이 없습니다.</p>
   <ul aria-label="발견한 자료"></ul>
 </section>
 
@@ -151,7 +158,7 @@
 <script src="./js/site-navigation.js?v=20261015"></script>
 <script src="./js/public-terminal.js?v=2" defer></script>
 <script src="./data/terminal-personnel.js" defer></script>
-<script src="./data/world-discoveries.js" defer></script>
-<script src="./js/discovery-store.js" defer></script>
-<script src="./js/world-discoveries.js" defer></script>
+<script src="./data/world-discoveries.js?v=2" defer></script>
+<script src="./js/discovery-store.js?v=2" defer></script>
+<script src="./js/world-discoveries.js?v=2" defer></script>
 </body></html>

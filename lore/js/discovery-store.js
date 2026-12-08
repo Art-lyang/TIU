@@ -7,6 +7,7 @@
     followUp: '한국지부 · 이어진 기록',
     attachment: '한국지부 · 근무 LOG 첨부'
   };
+  const suffix = {primary: '01', followUp: '02'};
   const catalog = new Map();
   const personnelId = (person, kind) => `personnel-${person.code.toLowerCase()}-${kind}`;
   for (const person of window.TIU_PERSONNEL) {
@@ -14,12 +15,14 @@
       const id = personnelId(person, kind);
       catalog.set(id, {
         id, group, title: kind === 'primary' ? person.title : person[kind].title,
+        type: kind === 'attachment' ? 'log' : 'personnel',
+        reference: kind === 'attachment' ? person.log : `${person.code}/${suffix[kind]}`,
         href: `./index.html#${id}`, person, kind
       });
     }
   }
   for (const entry of window.TIU_WORLD_DISCOVERIES) {
-    catalog.set(entry.id, {...entry, href: `./${entry.page}#${entry.id}`});
+    catalog.set(entry.id, {...entry, type: 'world', href: `./${entry.page}#${entry.id}`});
   }
 
   function read() {

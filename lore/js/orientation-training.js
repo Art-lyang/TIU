@@ -9,6 +9,7 @@
   const feedback = result.querySelector('#training-feedback');
   const deltas = result.querySelector('#training-deltas');
   const restart = result.querySelector('button');
+  const phase = training.querySelector('#training-phase');
   const stats = [...training.querySelectorAll('[data-stat]')].map(row => {
     const meter = row.querySelector('meter');
     return {
@@ -32,23 +33,39 @@
     }
   };
   let drag = null;
+  let previewed = null;
 
   function updateGauges(effects) {
     const summary = stats.map(({row, meter, initial, name, number, change}) => {
       const delta = effects ? effects[row.dataset.stat] : 0;
-      const signed = delta > 0 ? '+' + delta : String(delta).replace('-', '−');
       number.textContent = meter.value = initial + delta;
-      change.textContent = effects ? signed : '';
-      row.dataset.change = delta > 0 ? 'up' : delta < 0 ? 'down' : '';
       return delta ? `${name} ${Math.abs(delta)} ${delta > 0 ? '상승' : '하락'}` : `${name} 변화 없음`;
     });
+    showChanges(effects);
     deltas.textContent = effects ? summary.join('. ') + '.' : '';
+  }
+
+  function showChanges(effects) {
+    for (const {row, change} of stats) {
+      const delta = effects?.[row.dataset.stat] ?? 0;
+      change.textContent = effects ? (delta > 0 ? '+' + delta : String(delta).replace('-', '−')) : '';
+      row.dataset.change = delta > 0 ? 'up' : delta < 0 ? 'down' : '';
+    }
+  }
+
+  function preview(direction) {
+    if (previewed === direction || !result.hidden) return;
+    previewed = direction;
+    if (direction) training.dataset.direction = direction;
+    else delete training.dataset.direction;
+    showChanges(choices[direction]?.effects);
+    phase.textContent = direction ? '변화 예측' : '훈련 세션';
   }
 
   function clearDrag() {
     drag = null;
     delete card.dataset.dragging;
-    delete training.dataset.direction;
+    preview(null);
     card.style.removeProperty('--drag-x');
     card.style.removeProperty('--drag-angle');
   }
@@ -61,6 +78,7 @@
     title.textContent = choice.title;
     feedback.textContent = choice.feedback;
     training.dataset.complete = '';
+    phase.textContent = '결과 반영';
     controls.hidden = true;
     result.hidden = false;
     title.focus({preventScroll: true});
@@ -80,12 +98,16 @@
     if (drag?.id !== event.pointerId) return;
     const x = event.clientX - drag.startX;
     const y = event.clientY - drag.startY;
-    if (Math.abs(y) > Math.abs(x)) return;
+    if (Math.abs(y) > Math.abs(x)) {
+      card.style.removeProperty('--drag-x');
+      card.style.removeProperty('--drag-angle');
+      preview(null);
+      return;
+    }
     const offset = Math.max(-125, Math.min(x, 125));
     card.style.setProperty('--drag-x', offset + 'px');
     card.style.setProperty('--drag-angle', offset / 16 + 'deg');
-    if (Math.abs(x) >= 24) training.dataset.direction = x < 0 ? 'left' : 'right';
-    else delete training.dataset.direction;
+    preview(Math.abs(x) >= 24 ? (x < 0 ? 'left' : 'right') : null);
   });
   card.addEventListener('pointerup', event => {
     if (drag?.id !== event.pointerId) return;
@@ -102,11 +124,16 @@
     choose(event.key === 'ArrowLeft' ? 'left' : 'right');
   });
   controls.querySelectorAll('[data-choice]').forEach(button => {
+    button.addEventListener('focus', () => preview(button.dataset.choice));
+    button.addEventListener('blur', () => preview(null));
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') preview(button.dataset.choice); });
+    button.addEventListener('pointerleave', () => { if (button !== document.activeElement) preview(null); });
     button.addEventListener('click', () => choose(button.dataset.choice));
   });
   restart.addEventListener('click', () => {
     updateGauges();
     delete training.dataset.complete;
+    phase.textContent = '훈련 세션';
     result.hidden = true;
     controls.hidden = false;
     card.focus();

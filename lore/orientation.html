@@ -10,9 +10,9 @@
   <link rel="canonical" href="https://art-lyang.github.io/TIU/lore/orientation.html">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="./css/lore.css?v=20261015">
-  <link rel="stylesheet" href="./css/orientation.css?v=4">
+  <link rel="stylesheet" href="./css/orientation.css?v=5">
   <script src="./js/public-terminal.js?v=4" defer></script>
-  <script src="./js/orientation-training.js" defer></script>
+  <script src="./js/orientation-training.js?v=2" defer></script>
 </head>
 <body class="orientation">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -54,11 +54,12 @@
     <section class="orientation-intro" aria-labelledby="first-report">
       <div class="orientation-copy">
         <h2 id="first-report">지휘관의 첫 판단</h2>
-        <p>근무 중 들어오는 보고는 카드 한 장씩 표시됩니다. 아래 훈련 기록에서 대응을 고르고, 그 결정이 봉쇄·자원·신뢰·평가에 어떤 영향을 주는지 확인하세요.</p>
+        <p>보고 카드를 살짝 밀면 지표의 예상 변화가 표시됩니다. 끝까지 밀어 결정한 뒤 결과를 확인하세요.</p>
         <p>실제 근무에선 결정이 다음 보고에도 영향을 줍니다. 지표가 하나라도 0이 되면 지휘가 끝납니다.</p>
         <noscript><p>봉쇄 구역 외곽에 민간인이 접근했다는 보고입니다. 경고 방송만 하면 신뢰가 오르고 봉쇄와 평가가 내려갑니다. 요원을 파견하면 봉쇄와 평가가 오르고 자원과 신뢰가 내려갑니다.</p></noscript>
       </div>
       <div class="orientation-training" hidden>
+        <div class="training-console-bar"><span>ORACLE STATUS</span><span id="training-phase">훈련 세션</span></div>
         <dl class="training-gauges" aria-label="훈련 지표">
           <div data-stat="c"><dt>봉쇄</dt><dd><b>50</b><span></span><meter min="0" max="100" value="50" aria-hidden="true"></meter></dd></div>
           <div data-stat="r"><dt>자원</dt><dd><b>65</b><span></span><meter min="0" max="100" value="65" aria-hidden="true"></meter></dd></div>

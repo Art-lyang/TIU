@@ -7,22 +7,42 @@
   if (collection) {
     const list = collection.querySelector('ul');
     const empty = collection.querySelector('.discovery-empty');
+    const noMatch = collection.querySelector('.discovery-no-match');
+    const filters = collection.querySelector('.discovery-filters');
+    const counter = collection.querySelector('.discovery-counter');
+    let activeType = 'all';
     function renderCollection() {
       const items = store.list();
+      const visible = activeType === 'all' ? items : items.filter(item => item.type === activeType);
       empty.hidden = items.length > 0;
-      list.replaceChildren(...items.map(item => {
+      filters.hidden = items.length === 0;
+      noMatch.hidden = !items.length || visible.length > 0;
+      counter.textContent = activeType === 'all' ? `${items.length}건 보관` : `${items.length}건 중 ${visible.length}건`;
+      list.replaceChildren(...visible.map(item => {
         const row = document.createElement('li');
         const link = document.createElement('a');
         const group = document.createElement('span');
         const title = document.createElement('strong');
+        const reference = document.createElement('span');
+        reference.className = 'discovery-reference';
+        reference.textContent = item.reference;
         link.href = item.href;
         group.textContent = item.group;
         title.textContent = item.title;
-        link.append(group, title);
+        link.append(group, title, reference);
         row.append(link);
         return row;
       }));
     }
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('button[data-record-type]');
+      if (!button) return;
+      activeType = button.dataset.recordType;
+      for (const option of filters.querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      renderCollection();
+    });
     renderCollection();
     window.addEventListener('pageshow', renderCollection);
     window.addEventListener('tiu-discoveries-change', renderCollection);
@@ -36,6 +56,9 @@
     const locked = panel.querySelector('.discovery-locked');
     const result = panel.querySelector('template').content.firstElementChild.cloneNode(true);
     const heading = result.querySelector('h3');
+    const state = document.createElement('p');
+    state.className = 'discovery-state';
+    panel.querySelector('h2').before(state);
     const previous = document.createElement('a');
     previous.className = 'text-link';
     previous.href = store.get(item.requires).href;
@@ -55,6 +78,9 @@
     function render() {
       const discovered = store.has(item.id);
       const available = store.has(item.requires);
+      const label = discovered ? '보관 완료' : available ? '대조 대기' : '선행 기록 필요';
+      state.textContent = `${item.reference} / ${label}`;
+      panel.dataset.state = discovered ? 'filed' : available ? 'ready' : 'locked';
       form.hidden = discovered || !available;
       locked.hidden = discovered || available;
       if (discovered && !result.isConnected) panel.append(result);
