@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>신입 요원 오리엔테이션 | TERMINAL SESSION</title>
-  <meta name="description" content="2033년 ORACLE 단말에서 한국지부의 현재 상태를 확인하고, TERMINAL SESSION에서 2032년 신임 지휘관의 첫 근무를 체험하세요.">
+  <meta name="description" content="처음 플레이하는 지휘관을 위한 안내. 한국지부의 배경을 읽고, 보고 카드로 선택을 연습하고, 첫날 진행과 게임 설정을 확인하세요.">
   <meta name="theme-color" content="#080f0d">
   <link rel="icon" href="./assets/images/oracle-terminal-mark-cutout.webp" type="image/webp">
   <link rel="canonical" href="https://art-lyang.github.io/TIU/lore/orientation.html">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="./css/lore.css?v=20261015">
-  <link rel="stylesheet" href="./css/orientation.css?v=5">
+  <link rel="stylesheet" href="./css/orientation.css?v=6">
   <script src="./js/public-terminal.js?v=4" defer></script>
   <script src="./js/orientation-training.js?v=2" defer></script>
 </head>
@@ -22,40 +22,50 @@
         <img src="./assets/images/oracle-terminal-mark-cutout.webp" width="36" height="36" alt="">
         <span>ORACLE</span>
       </a>
-      <a class="text-link" href="./overview.html">세계관 기록 <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#start">플레이 시작 <span aria-hidden="true">↓</span></a>
     </div>
   </header>
 
   <main id="main" class="shell">
-    <section class="orientation-briefing" aria-labelledby="orientation-title">
+    <section class="orientation-briefing" id="briefing" aria-labelledby="orientation-title">
       <p class="orientation-code mono">KR-INIT-001 / TERMINAL SESSION</p>
       <h1 id="orientation-title">신입 요원<br>오리엔테이션</h1>
       <p class="orientation-reader" id="public-reader" data-reader-label="교육 대상" hidden></p>
-      <p class="orientation-lead">접속을 확인했습니다. 요원님, 지휘 교육을 시작합니다. 먼저 단말에 남아 있는 한국지부 기록을 확인하세요.</p>
+      <p class="orientation-lead">당신은 2032년 ORACLE 한국지부에 부임한 지휘관 이중철입니다. 현장에서 들어오는 보고를 읽고, 지부가 어떻게 대응할지 결정합니다.</p>
+      <nav class="orientation-jump" aria-label="첫 근무 안내 목차">
+        <a class="text-link" href="#first-report">카드 연습 <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#day">하루 진행 <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#settings">게임 설정 <span aria-hidden="true">↓</span></a>
+      </nav>
 
       <div class="orientation-briefing__records">
         <section aria-labelledby="branch-status-title">
           <p class="orientation-era">2033년 · 단말 열람 시점</p>
-          <h2 id="branch-status-title">한국지부 현황</h2>
+          <h2 id="branch-status-title">지금 열고 있는 단말</h2>
           <dl class="orientation-status" aria-label="한국지부 상태">
             <dt>KR-INIT-001</dt><dd>기능 정지</dd>
           </dl>
-          <p>교육 자료는 지부가 가동 중이던 2032년, 신임 지휘관이 부임한 날부터 시작합니다.</p>
+          <p>이 단말은 기능이 정지된 한국지부의 기록 보관소입니다. 게임은 그보다 1년 전, 지휘관이 처음 부임한 날로 돌아갑니다.</p>
         </section>
         <section aria-labelledby="branch-assignment-title">
           <p class="orientation-era">2032년 · 지휘권 인수 시점</p>
-          <h2 id="branch-assignment-title">그날의 한국지부</h2>
-          <p>강원도 감시 구역의 이상 신호를 확인하고, 이변체를 격리·연구하는 기지였습니다. 지휘관 자리가 비어 있던 석 달 동안은 ORACLE의 지시로 지부가 돌아갔습니다.</p>
-          <p>이중철이 부임한 날부터는 보고를 받은 지휘관이 직접 판단합니다. 교육을 시작하면 요원님이 그 자리에 앉습니다.</p>
+          <h2 id="branch-assignment-title">내가 맡을 한국지부</h2>
+          <p>대규모 변이 이후 나타난 존재를 이변체라고 부릅니다. 강원도의 한국지부는 방벽 주변을 감시하고 이변체를 격리·연구합니다. ORACLE은 상황을 분석해 지시를 내리는 AI이며, 지부의 대응은 지휘관이 결정합니다.</p>
         </section>
       </div>
     </section>
 
     <section class="orientation-intro" aria-labelledby="first-report">
       <div class="orientation-copy">
-        <h2 id="first-report">지휘관의 첫 판단</h2>
-        <p>보고 카드를 살짝 밀면 지표의 예상 변화가 표시됩니다. 끝까지 밀어 결정한 뒤 결과를 확인하세요.</p>
-        <p>실제 근무에선 결정이 다음 보고에도 영향을 줍니다. 지표가 하나라도 0이 되면 지휘가 끝납니다.</p>
+        <h2 id="first-report">보고 카드 한 장 연습하기</h2>
+        <p>보고를 읽고 카드를 살짝 밀어 보세요. 어느 지표가 오르고 내릴지 먼저 볼 수 있습니다. 끝까지 밀거나 선택지 버튼을 누르면 결정이 확정됩니다.</p>
+        <dl class="orientation-metrics">
+          <div><dt>봉쇄</dt><dd>경계선을 얼마나 통제하는가</dd></div>
+          <div><dt>자원</dt><dd>식량·의약품·장비가 얼마나 남았는가</dd></div>
+          <div><dt>신뢰</dt><dd>지부 인원이 지휘관을 얼마나 믿는가</dd></div>
+          <div><dt>평가</dt><dd>ORACLE이 지휘를 어떻게 평가하는가</dd></div>
+        </dl>
+        <p class="orientation-rule">지표 하나라도 0이 되거나 봉쇄가 100에 도달하면 지휘가 끝납니다.</p>
         <noscript><p>봉쇄 구역 외곽에 민간인이 접근했다는 보고입니다. 경고 방송만 하면 신뢰가 오르고 봉쇄와 평가가 내려갑니다. 요원을 파견하면 봉쇄와 평가가 오르고 자원과 신뢰가 내려갑니다.</p></noscript>
       </div>
       <div class="orientation-training" hidden>
@@ -92,13 +102,33 @@
       </div>
     </section>
 
-    <section class="orientation-exit" aria-labelledby="orientation-exit-title">
-      <div><h2 id="orientation-exit-title">2032년, 한국지부 첫 근무</h2><p>이중철이 부임한 날의 기록을 엽니다. 게임에서 확보한 자료의 번호를 <strong>LOG 열람</strong>에서 확인하세요. 2033년 단말에서 번호를 대조하면 근무 당시 따로 남겨 둔 첨부 기록을 열 수 있습니다.</p></div>
+    <section class="orientation-handbook" id="day" aria-labelledby="day-title">
+      <h2 id="day-title">근무 하루는 이렇게 흘러갑니다</h2>
+      <ol class="orientation-day">
+        <li><h3>보고에 대응</h3><p>낮에는 들어오는 카드에 답합니다. 오늘 내린 결정에 따라 이후에 받는 보고도 달라집니다.</p></li>
+        <li><h3>하루 마감</h3><p>일일 보상에서 지금 필요한 항목을 고릅니다. 자원이 부족한 날이라면 보급을 먼저 살펴보세요.</p></li>
+        <li><h3>야간 통신</h3><p>하루에 간부 한 명과 대화할 수 있습니다. 낮에 들었던 보고의 뒷이야기나 새 기록을 얻기도 합니다.</p></li>
+      </ol>
+      <p>진행하면서 현장임무와 시설 제안이 들어옵니다. 확보한 증거는 조사테이블이 열리면 함께 대조할 수 있습니다.</p>
+    </section>
+
+    <section class="orientation-handbook" id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">처음에 알아둘 게임 설정</h2>
+      <p>메인 메뉴의 <strong>시스템 설정</strong>이나 근무 화면의 <strong>☰</strong>에서 열 수 있습니다.</p>
+      <div class="orientation-settings">
+        <details><summary>글자 크기와 화면 효과</summary><p><strong>DISPLAY</strong> 탭에서 글자를 크게 하거나 화면 효과를 축소·끔으로 바꿀 수 있습니다. 같은 탭에 언어 설정도 있습니다.</p></details>
+        <details><summary>소리와 모바일 진동</summary><p><strong>SOUND</strong> 탭에서 배경음악과 효과음의 볼륨을 따로 조절합니다. 모바일에서 진동 옵션이 표시되면 끌 수 있습니다.</p></details>
+        <details><summary>저장과 분기 다시 보기</summary><p>근무 진행은 자동으로 저장됩니다. 중요한 선택 직전을 따로 남기고 싶다면 근무 중 <strong>SAVE</strong> 탭의 세 슬롯을 사용하세요.</p></details>
+      </div>
+    </section>
+
+    <section class="orientation-exit" id="start" aria-labelledby="orientation-exit-title">
+      <div><h2 id="orientation-exit-title">2032년, 한국지부 첫 근무</h2><p>첫날에는 지부의 보고를 받고 네 간부와 면담합니다. 게임에서 얻은 <strong>LOG 번호</strong>는 나중에 이 단말로 가져와 별도 첨부 기록을 열 때도 쓸 수 있습니다.</p></div>
       <nav aria-label="오리엔테이션 다음 단계">
         <a class="button" href="https://tiu-art.itch.io/terminal-session-demo">한국지부 체험 · 무료 데모 <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="./overview.html">세계관 기록 열람 <span aria-hidden="true">→</span></a>
         <a class="text-link" href="./index.html#shift-index">단말 교대 자료 <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="../play-guide.html">플레이 가이드 <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="../play-guide.html">상세 플레이 가이드 <span aria-hidden="true">→</span></a>
       </nav>
     </section>
   </main>
