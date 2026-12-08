@@ -177,6 +177,9 @@ a { color: inherit; text-decoration: none; }
 .terminal-dossier__trace h3 { color: var(--color-accent); font-size: 14px; }
 .terminal-dossier__trace p { color: var(--color-copy); font-size: 14px; }
 .terminal-dossier__trace button { margin-top: var(--space-xs); }
+.terminal-dossier__trace a, .terminal-collection-link { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; color: var(--color-accent); font-size: 13px; }
+.terminal-dossier__trace a:hover, .terminal-collection-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.terminal-collection-link { padding-inline: var(--space-2xs); }
 .terminal-dossier__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .terminal-trail-back, .terminal-dossier button { justify-self: start; min-height: 44px; padding-inline: var(--space-xs); border: 1px solid var(--color-rule-strong); background: var(--color-action); color: var(--color-accent); cursor: pointer; font-size: 13px; }
 .terminal-trail-back:hover, .terminal-dossier button:hover { background: var(--color-action-hover); }

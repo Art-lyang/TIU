@@ -18,15 +18,18 @@
     // Keep links to sections shared before the gateway was introduced.
     if (['#main', '#hero-title', '#overview', '#primer-title', '#public-index', '#public-index-title', '#world-explorer', '#fragment-title', '#game-title'].includes(location.hash)) {
       location.replace('./overview.html' + location.search + location.hash);
-    } else if (location.hash !== '#shift-index' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    } else if (location.hash !== '#shift-index' && !location.hash.startsWith('#personnel-') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       document.documentElement.setAttribute('data-terminal-boot', '');
       setTimeout(() => document.documentElement.removeAttribute('data-terminal-boot'), 5000);
     }
   </script>
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./css/terminal-entry.css?v=10">
+  <link rel="stylesheet" href="./css/terminal-entry.css?v=11">
   <script src="./js/public-terminal.js?v=5" defer></script>
-  <script src="./js/terminal-personnel.js?v=3" defer></script>
+  <script src="./data/terminal-personnel.js" defer></script>
+  <script src="./data/world-discoveries.js" defer></script>
+  <script src="./js/discovery-store.js" defer></script>
+  <script src="./js/terminal-personnel.js?v=4" defer></script>
 </head>
 <body class="terminal-entry">
   <main class="terminal-frame" aria-label="ORACLE 공개 기록 단말">
@@ -114,10 +117,12 @@
             <h3 id="terminal-dossier-trace-title">이관 메모</h3>
             <p></p>
             <button type="button">다음 기록 대조 <span aria-hidden="true">→</span></button>
+            <a href="./nations.html#coordinate-dossier" hidden>호주 지역 기록 대조 <span aria-hidden="true">→</span></a>
           </aside>
           <div class="terminal-dossier__actions">
             <button class="terminal-trail-back" type="button" hidden>직전 기록 다시 읽기</button>
             <button class="terminal-dossier__close" type="button"><span aria-hidden="true">←</span> 기록 닫기</button>
+            <a class="terminal-collection-link" href="./overview.html#discovered-records">발견한 기록 <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <footer class="terminal-footer">
